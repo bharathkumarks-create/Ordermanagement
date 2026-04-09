@@ -1,0 +1,21 @@
+package com.ordermanagement.exception;
+
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+
+@RestControllerAdvice
+public class GlobalExceptionHandler {
+	
+	 @ExceptionHandler(CustomException.class)
+	    public String handleCustomException(CustomException ex) {
+		    ex.printStackTrace(); 
+	        return ex.getMessage();
+	    }
+
+	    @ExceptionHandler(Exception.class)
+	    public String handleGenericException(Exception ex) {
+	    	ex.printStackTrace();
+	    	return ex.toString();
+	    }
+
+}
